@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing Hunt — เกมจับผีเสื้อ Mixed Reality เล่นหลายคนบน Meta Quest</title>
+<meta name="description" content="Wing Hunt เกมจับผีเสื้อแบบ Mixed Reality บน Meta Quest เหวี่ยงสวิงจับผีเสื้อในห้องจริง แล้วส่งเข้าสวนกระจกให้ตรงออเดอร์ เล่นพร้อมกันได้หลายแว่น">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Wing Hunt หน้าแรก">
+    <img src="media/species/morpho_amathonte.webp" alt="" width="40" height="40">
+    <span>Wing Hunt</span>
+  </a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#how">วิธีเล่น</a>
+    <a href="#species">ผีเสื้อ 8 ชนิด</a>
+    <a href="#score">คะแนน</a>
+    <a href="#multi">เล่นหลายคน</a>
+    <a href="#garden">สวนกระจก</a>
+    <a href="#dev">เบื้องหลัง</a>
+    <a href="#faq">คำถาม</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ───────── HERO ───────── -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-card">
+      <img class="logo" src="media/shots/logo-card.webp" alt="Wing Hunt" width="720" height="335">
+      <p class="eyebrow">เกม Mixed Reality เล่นหลายคน · Meta Quest 3 / 3S</p>
+      <h1>จับผีเสื้อในห้องจริง<br>ส่งเข้าสวนหลังกระจก</h1>
+      <p class="lead">ผีเสื้อหลายสิบตัวบินอยู่ในห้องของคุณ บอร์ดบนกำแพงบอกว่าต้องการชนิดไหน คุณมีสวิงหนึ่งด้าม เพื่อนอีกหลายคน และเวลาออเดอร์ละหนึ่งนาที</p>
+      <div class="cta">
+        <a class="btn primary" href="#how">ดูวิธีเล่น</a>
+        <a class="btn" href="#species">รู้จักผีเสื้อทั้ง 8</a>
+      </div>
+    </div>
+
+    <figure class="hero-shot">
+      <a href="media/shots/hero.webp" target="_blank" rel="noopener">
+        <img src="media/shots/hero.webp" alt="ผีเสื้อหลายสิบตัวบินอยู่เหนือสวนในตู้กระจก มองผ่านแว่น Quest" width="1600" height="900">
+      </a>
+      <img class="fly f1" src="media/species/danaus_plexippus.webp" alt="" width="180" height="180">
+      <img class="fly f2" src="media/species/ornithoptera_paradisea.webp" alt="" width="150" height="150">
+      <img class="fly f3" src="media/species/morpho_amathonte.webp" alt="" width="130" height="130">
+      <figcaption>ภาพจากแว่นจริง · ผีเสื้อที่ส่งสำเร็จบินอยู่ในสวนกระจก</figcaption>
+    </figure>
+  </div>
+
+  <ul class="facts" aria-label="ตัวเลขสำคัญของเกม">
+    <li><b>8</b><span>ชนิดผีเสื้อ</span></li>
+    <li><b>3</b><span>ตัวต่อหนึ่งออเดอร์</span></li>
+    <li><b>1 นาที</b><span>เวลาต่อออเดอร์</span></li>
+    <li><b>30 วิ</b><span>ถือผีเสื้อได้นานสุด</span></li>
+    <li><b>8 นาที</b><span>ต่อหนึ่งรอบ (ปรับได้)</span></li>
+  </ul>
+</section>
+
+<!-- ───────── WHAT ───────── -->
+<section class="wrap" id="what">
+  <p class="ribbon">เกมนี้คืออะไร</p>
+  <h2>ห้องของคุณคือสนาม</h2>
+  <p class="intro">Wing Hunt ใช้กล้องของแว่น Quest ให้คุณยังเห็นห้องจริงรอบตัว แล้ววางผีเสื้อ บอร์ด และตู้กระจกลงบนกำแพงจริงของห้องนั้น ทุกคนที่ใส่แว่นจะเห็นของทุกชิ้นอยู่ตรงตำแหน่งเดียวกัน จึงเดินไล่จับและชี้ให้เพื่อนดูได้เหมือนของมีอยู่จริง</p>
+
+  <div class="grid three">
+    <article class="card">
+      <h3>อ่าน</h3>
+      <p>บอร์ดกลางบอกชนิดที่ต้องการทีละชนิด พร้อมเงาปีก ชื่อวิทยาศาสตร์ และคำใบ้</p>
+    </article>
+    <article class="card">
+      <h3>จับ</h3>
+      <p>กดไกค้างแล้วเหวี่ยงสวิงให้ผีเสื้อผ่านปากสวิง ผีเสื้อแต่ละชนิดบินไม่เหมือนกัน</p>
+    </article>
+    <article class="card">
+      <h3>ส่ง</h3>
+      <p>พาผีเสื้อไปปล่อยในตู้กระจก ถ้าถูกชนิดจะได้คะแนน และผีเสื้อจะเข้าไปบินในสวน</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────── ROUND ───────── -->
+<section class="wrap" id="round">
+  <p class="ribbon">หนึ่งรอบ</p>
+  <h2>ตั้งแต่เริ่มจนจบรอบ</h2>
+
+  <ol class="flow">
+    <li><b>รอที่ Lobby</b><span>ทุกแว่นขึ้น Ready แล้วผู้เล่นหลักกด X หรือผู้ดูแลกด Start บน PC</span></li>
+    <li><b>นับถอยหลัง 5 วินาที</b><span>เตรียมตัว หาตำแหน่งยืน</span></li>
+    <li><b>ไล่ทำออเดอร์</b><span>ออเดอร์ละ 1 นาที ส่งครบ 3 ตัวก็ขึ้นออเดอร์ใหม่หลังพัก 3 วินาที</span></li>
+    <li><b>หมดเวลารอบ</b><span>ค่าเริ่มต้น 8 นาที บอร์ดเปลี่ยนเป็นหน้าอันดับ</span></li>
+    <li><b>กลับ Lobby</b><span>กด X ซ้าย หรือรอ 30 วินาที แล้วเริ่มรอบใหม่ได้เลย ไม่ต้องสแกนห้องใหม่</span></li>
+  </ol>
+
+  <div class="grid two">
+    <figure class="shot">
+      <a href="media/shots/lobby.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/lobby.webp" alt="บอร์ดตอนรอเริ่มเกม เวลารอบ 10:00 และข้อความ Preparing Order" width="1600" height="900"></a>
+      <figcaption>บอร์ดตอนรอเริ่ม · ภาพจาก trailer รุ่นก่อน</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="media/shots/ranking.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/ranking.webp" alt="หน้าอันดับตอนจบรอบ แสดงผู้เล่นสามอันดับพร้อมคะแนน และปุ่ม Return to Lobby" width="1600" height="900"></a>
+      <figcaption>หน้าอันดับตอนจบรอบ · ภาพจาก trailer รุ่นก่อน</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">นาฬิกาสามเรือนที่ต้องดู</h3>
+  <div class="grid three">
+    <article class="card clock">
+      <p class="tag">Session Time · บนบอร์ด</p>
+      <h4>เวลารอบ</h4>
+      <p>เหลือเวลาเก็บคะแนนอีกเท่าไร ค่าเริ่มต้น 8 นาที ผู้ดูแลปรับได้</p>
+    </article>
+    <article class="card clock">
+      <p class="tag">Order Time · บนบอร์ด</p>
+      <h4>เวลาออเดอร์</h4>
+      <p>ชนิดที่บอร์ดขอตอนนี้เหลือเวลาอีกเท่าไร ออเดอร์ละ 1 นาที</p>
+    </article>
+    <article class="card clock">
+      <p class="tag">Life Span · ข้อมือซ้าย</p>
+      <h4>เวลาถือ</h4>
+      <p>ผีเสื้อในมือถือได้ 30 วินาที นับจากตอนจับ หมดเวลาแล้วผีเสื้อจะหลุดมือ</p>
+    </article>
+  </div>
+  <p class="bar-legend">หลอดเวลาเปลี่ยนสีตามเวลาที่เหลือ:
+    <span class="chip g">เต็ม</span>
+    <span class="chip o">เหลือครึ่ง</span>
+    <span class="chip r">เหลือ 20%</span>
+  </p>
+</section>
+
+<!-- ───────── HOW ───────── -->
+<section class="wrap" id="how">
+  <p class="ribbon">วิธีเล่น</p>
+  <h2>สี่ขั้นตอน จากบอร์ดถึงคะแนน</h2>
+
+  <div class="step">
+    <div class="step-text">
+      <span class="num">1</span>
+      <h3>อ่านบอร์ดก่อนออกหา</h3>
+      <p>บอร์ดกลางแสดงเงาปีก ชื่อวิทยาศาสตร์ และคำใบ้ของชนิดที่ต้องส่งตอนนี้ วงกลมสามวงด้านล่างบอกว่าส่งไปแล้วกี่ตัว ส่วนด้านขวาคืออันดับคะแนนของทุกคน</p>
+      <ul>
+        <li>บอร์ดขอทีละ <b>หนึ่งชนิด</b> ส่งได้เฉพาะชนิดนั้น</li>
+        <li>ในห้องมีผีเสื้อหลายชนิดพร้อมกัน รวมถึงตัวลวงที่จับได้แต่ส่งไม่ได้</li>
+        <li>ดูชื่อบนบอร์ดเป็นหลัก อย่าเดาจากจำนวนตัวที่เห็น</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/board.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/board.webp" alt="บอร์ดกลางแสดง Session Time 05:59, Order Time 00:21, เงาปีกและคำใบ้ของผีเสื้อ และ Leaderboard สามอันดับ" width="1600" height="900"></a>
+      <figcaption>บอร์ดกลาง: เวลา · ออเดอร์ปัจจุบัน · อันดับ</figcaption>
+    </figure>
+  </div>
+
+  <div class="step flip">
+    <div class="step-text">
+      <span class="num">2</span>
+      <h3>เหวี่ยงให้ผ่านปากสวิง</h3>
+      <p>กด <b>ไกนิ้วชี้ขวาค้าง</b> แล้วเหวี่ยงให้ผีเสื้อลอดเข้าปากสวิง เอาด้ามไปแตะเฉย ๆ ไม่นับ สวิงของแต่ละคนมีสีประจำตัว เพื่อนจึงรู้ว่าสวิงอันไหนของใคร</p>
+      <ul>
+        <li>ต้องเหวี่ยงเร็วอย่างน้อยประมาณ <b>2 เมตรต่อวินาที</b></li>
+        <li>มีช่วงผ่อนปรน 0.25 วินาที ไม่ต้องกะจังหวะเป๊ะ</li>
+        <li>พลาดแล้วเหวี่ยงซ้ำได้เลย ไม่ต้องปล่อยไกแล้วกดใหม่</li>
+        <li>ถ้าสองคนครอบตัวเดียวกัน ได้ไปแค่คนเดียว</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/swing.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/swing.webp" alt="ผู้เล่นถือสวิงขอบสีฟ้า มีผีเสื้อหลายตัวบินอยู่รอบ ๆ" width="1600" height="900"></a>
+      <figcaption>สวิงมีสีประจำผู้เล่น · คลิปทดสอบ 8 ต.ค.</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <span class="num">3</span>
+      <h3>ถือไว้ แล้วเหลือบดูข้อมือ</h3>
+      <p>จับติดแล้วผีเสื้อจะมาอยู่ในมือขวาแทนสวิง ถือได้ครั้งละหนึ่งตัว ยกข้อมือซ้ายขึ้นมามองจะเห็นป้ายเล็ก ๆ บอกชนิดที่ถือ รหัสผู้เล่น คะแนนของคุณ และเวลาที่ยังถือได้</p>
+      <ul>
+        <li><b>อย่าปล่อยไก</b> จนกว่าจะถึงตู้ ปล่อยกลางทางเท่ากับปล่อยผีเสื้อคืน</li>
+        <li>ป้ายข้อมือเห็นเฉพาะตัวเอง ไม่บังสายตาเพื่อน</li>
+        <li>เพื่อนจะเห็นผีเสื้อในมือคุณแทนสวิง</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/wrist.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/wrist.webp" alt="สวิงครอบผีเสื้อโมนาร์ก และป้ายข้อมือแสดงเงาปีก รหัสผู้เล่น P0003 และคะแนน 255" width="1600" height="900"></a>
+      <figcaption>ป้ายข้อมือซ้าย · ภาพจาก trailer รุ่นก่อน</figcaption>
+    </figure>
+  </div>
+
+  <div class="step flip">
+    <div class="step-text">
+      <span class="num">4</span>
+      <h3>ปล่อยในตู้กระจก</h3>
+      <p>ยื่นมือที่ถือผีเสื้อเข้าไปในเขตตู้กระจกแล้วปล่อยไก ถ้าชนิดตรงกับออเดอร์ ผีเสื้อจะเข้าไปบินในสวน คะแนนเข้าชื่อคนส่ง และยอดออเดอร์ของทั้งทีมเพิ่มหนึ่ง</p>
+      <ul>
+        <li>ส่งครบ 3 ตัวก็เคลียร์ออเดอร์ทันที ไม่ต้องรอครบนาที</li>
+        <li>ส่งก่อนได้คะแนนมากกว่า ดูตารางใน <a href="#score">หัวข้อคะแนน</a></li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/glass.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/glass.webp" alt="ผู้เล่นยืนถือผีเสื้ออยู่ข้างตู้กระจกที่มีสวนอยู่ข้างใน" width="1600" height="900"></a>
+      <figcaption>ตู้กระจกติดกับกำแพงจริง · คลิปทดสอบ 8 ต.ค.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">ปล่อยไกแล้วเกิดอะไรขึ้น</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ปล่อยตอนไหน</th><th>ผล</th><th>คะแนน</th></tr></thead>
+      <tbody>
+        <tr><td>กลางห้อง นอกตู้</td><td>ผีเสื้อบินกลับสนาม มือกลับมาถือสวิง</td><td>ไม่ได้ ไม่เสีย</td></tr>
+        <tr><td>ในตู้ และถูกชนิด</td><td>ผีเสื้อเข้าสวน ยอดออเดอร์ +1</td><td class="ok">ได้คะแนน</td></tr>
+        <tr><td>ในตู้ แต่ผิดชนิด</td><td>ผีเสื้อหายไป แล้วเกิดใหม่ในสนามหลัง 1 วินาที</td><td>ไม่ได้ ไม่เสีย</td></tr>
+        <tr><td>ออเดอร์เปลี่ยนไปแล้วระหว่างเดิน</td><td>ตัวที่ถืออยู่ไม่ถูกนับเข้าออเดอร์ใหม่</td><td>ไม่ได้</td></tr>
+        <tr><td>ถือเกิน 30 วินาที</td><td>ผีเสื้อหลุดมือเอง</td><td>ไม่ได้</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">ปุ่มที่ใช้</h3>
+  <div class="grid four keys">
+    <div class="card key"><kbd>ไกนิ้วชี้ขวา</kbd><p>กดค้าง = พร้อมจับ<br>ปล่อย = ปล่อยผีเสื้อ</p></div>
+    <div class="card key"><kbd>X (มือซ้าย)</kbd><p>เริ่มรอบ (ผู้เล่นหลัก)<br>กลับ Lobby ตอนจบรอบ</p></div>
+    <div class="card key"><kbd>ยกข้อมือซ้าย</kbd><p>ดูคะแนนและเวลาถือ</p></div>
+    <div class="card key"><kbd>เดินจริง</kbd><p>ไม่มีวาร์ป ไม่มีจอยเดิน<br>ใช้พื้นที่ห้องจริง</p></div>
+  </div>
+</section>
+
+<!-- ───────── SPECIES ───────── -->
+<section class="wrap wide" id="species">
+  <p class="ribbon">คู่มือผีเสื้อ</p>
+  <h2>ผีเสื้อทั้ง 8 ชนิด</h2>
+  <p class="intro">ลายปีกด้านล่างเป็นลายเดียวกับที่ใช้ในเกม จำสีและทรงหางไว้ จะแยกชนิดได้ตั้งแต่ไกล ส่วนคำแนะนำการจับอธิบายนิสัยการบินของแต่ละชนิดในเกม</p>
+
+  <div class="filters" role="group" aria-label="กรองตามความยาก">
+    <button class="on" data-f="all">ทั้งหมด</button>
+    <button data-f="0">ง่าย</button>
+    <button data-f="1">ปานกลาง</button>
+    <button data-f="2">ยาก</button>
+  </div>
+
+  <div class="species" id="species-list"></div>
+  <noscript><p>เปิด JavaScript เพื่อดูรายการผีเสื้อ</p></noscript>
+</section>
+
+<!-- ───────── SCORE ───────── -->
+<section class="wrap" id="score">
+  <p class="ribbon">คะแนน</p>
+  <h2>ได้คะแนนตอนส่ง ไม่ใช่ตอนจับ</h2>
+  <p class="intro">คะแนนขึ้นกับสองอย่าง คือ <b>ความยากของชนิด</b> และ <b>ลำดับที่ส่ง</b> ในออเดอร์นั้น คนที่ส่งถูกเป็นคนแรกได้มากที่สุด พอขึ้นออเดอร์ใหม่ก็เริ่มนับลำดับใหม่</p>
+
+  <div class="table-wrap">
+    <table class="score">
+      <thead><tr><th>ความยาก</th><th>ส่งตัวที่ 1</th><th>ตัวที่ 2</th><th>ตัวที่ 3</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lv l0">ง่าย</span></td><td>100</td><td>85</td><td>70</td></tr>
+        <tr><td><span class="lv l1">ปานกลาง</span></td><td>140</td><td>120</td><td>100</td></tr>
+        <tr><td><span class="lv l2">ยาก</span></td><td>180</td><td>155</td><td>130</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid two">
+    <article class="card note">
+      <h3>ตัวอย่าง: ออเดอร์โมนาร์ก (ง่าย)</h3>
+      <p>เพื่อนที่ยืนใกล้ตู้ส่งก่อน ได้ <b>100</b> คุณส่งตามเป็นตัวที่สอง ได้ <b>85</b> อีกคนส่งปิดออเดอร์ ได้ <b>70</b></p>
+      <p>บอร์ดขึ้น 3/3 เท่ากันทุกเครื่อง แต่คะแนนเข้าเฉพาะคนที่ส่งตัวนั้น</p>
+    </article>
+    <article class="card note">
+      <h3>เรื่องที่ควรรู้</h3>
+      <ul>
+        <li>ยอดออเดอร์นับร่วมกันทั้งทีม แต่คะแนนเป็นของแต่ละคน</li>
+        <li>คนเดียวส่งซ้ำในออเดอร์เดียวกันได้</li>
+        <li>ส่งผิดชนิดไม่เสียคะแนน และไม่นับเป็นลำดับ</li>
+        <li>คะแนนตัดสินที่ PC เครื่องเดียว ทุกแว่นจึงเห็นตัวเลขเดียวกัน</li>
+      </ul>
+    </article>
+  </div>
+  <p class="fine">หมายเหตุ: ในโค้ดมีคะแนนพิเศษสำหรับสมิงเชียงดาว (220 และ 190) แต่ตอนนี้ยังไม่ทำงาน เพราะชื่อชนิดในข้อมูลเกมสะกดไม่ตรงกับที่สูตรตรวจ ตอนนี้สมิงเชียงดาวจึงได้คะแนนตามแถว "ยาก"</p>
+</section>
+
+<!-- ───────── MULTI ───────── -->
+<section class="wrap" id="multi">
+  <p class="ribbon">เล่นหลายคน</p>
+  <h2>หลายแว่น ห้องเดียว เห็นตรงกัน</h2>
+  <p class="intro">ผู้เล่นทุกคนต่อ Wi-Fi วงเดียวกับ PC หนึ่งเครื่อง แว่นเครื่องเดียวสแกนห้อง ที่เหลือเข้าร่วมได้เลยโดยไม่ต้องสแกนซ้ำ และไม่ต้องใช้ QR</p>
+
+  <figure class="shot big">
+    <a href="media/shots/players.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/players.webp" alt="ผู้เล่นหลายคนถือสวิงคนละสี ไล่จับผีเสื้อในห้องเดียวกัน" width="1600" height="900"></a>
+    <figcaption>ผู้เล่นหลายคนในห้องเดียวกัน สวิงคนละสี · คลิปทดสอบ 8 ต.ค.</figcaption>
+  </figure>
+
+  <div class="grid three">
+    <article class="card role">
+      <p class="tag">เครื่องที่ 1</p>
+      <h3>PC</h3>
+      <p>เป็นกรรมการ เก็บเวลา ออเดอร์ และคะแนน ตัดสินว่าใครจับได้ และส่งถูกหรือไม่ มีหน้าจอควบคุมสำหรับผู้ดูแล</p>
+    </article>
+    <article class="card role">
+      <p class="tag">เครื่องที่ 2</p>
+      <h3>แว่นหลัก</h3>
+      <p>แว่นที่สแกนห้องไว้ กำหนดว่ากำแพงไหนติดบอร์ด กำแพงไหนเป็นตู้ ผีเสื้อเกิดจากกำแพงไหน แล้วแชร์ห้องให้ทุกเครื่อง</p>
+    </article>
+    <article class="card role">
+      <p class="tag">เครื่องที่ 3 ขึ้นไป</p>
+      <h3>แว่นผู้ร่วมเล่น</h3>
+      <p>เปิดเกมแล้วหา PC เอง ใช้จุดอ้างอิงร่วมของ Meta หาตำแหน่งห้องเดิม เห็นของทุกชิ้นตรงกับแว่นหลัก</p>
+    </article>
+  </div>
+
+  <h3 class="sub">ลำดับการเปิดเครื่อง</h3>
+  <ol class="flow three-up">
+    <li><b>เปิด PC</b><span>รอรับการเชื่อมต่อจากแว่น</span></li>
+    <li><b>เปิดแว่นหลัก</b><span>โหลดห้องที่สแกนไว้ แล้วส่งข้อมูลห้องให้ PC</span></li>
+    <li><b>เปิดแว่นที่เหลือ</b><span>รอจนทุกเครื่องขึ้น Ready แล้วค่อยเริ่มรอบ</span></li>
+  </ol>
+
+  <div class="grid two">
+    <article class="card note">
+      <h3>เช็กก่อนเล่น</h3>
+      <ul class="check">
+        <li>PC และทุกแว่นอยู่ Wi-Fi วงเดียวกัน</li>
+        <li>Wi-Fi ฝั่ง PC ตั้งเป็น <b>Private</b> (ถ้าเป็น Public, Firewall จะบล็อก)</li>
+        <li>ทุกเครื่องใช้เกมเวอร์ชันเดียวกัน</li>
+        <li>แว่นทุกเครื่องต่ออินเทอร์เน็ตได้ เพราะการแชร์ห้องต้องผ่านระบบของ Meta</li>
+        <li>มีแว่นหลักแค่เครื่องเดียว</li>
+      </ul>
+    </article>
+    <article class="card note">
+      <h3>ถ้าถอดแว่นกลางเกม</h3>
+      <p>เกมจะหยุดการจับและส่งของเครื่องนั้นไว้ก่อน จนกว่าแว่นจะหาตำแหน่งห้องเจออีกครั้ง เพื่อไม่ให้ส่งของผิดตำแหน่ง</p>
+      <p>ถ้าตำแหน่งยังเพี้ยน ผู้ดูแลกด <b>Recalibrate</b> จาก PC ได้ ทั้งรายเครื่องและทุกเครื่อง</p>
+    </article>
+  </div>
+
+  <h3 class="sub">หน้าจอผู้ดูแลบน PC</h3>
+  <div class="step">
+    <div class="step-text">
+      <p><b>จอที่ 1</b> เป็นแผงควบคุม</p>
+      <ul>
+        <li>เริ่มรอบ เริ่มใหม่ จบรอบ และกลับไปรอ</li>
+        <li>สั่งจัดตำแหน่งแว่นใหม่</li>
+        <li>ดูสถานะและ FPS ของแต่ละแว่น</li>
+        <li>ดูเหตุผลว่าทำไมแว่นไหนยังจับไม่ได้</li>
+      </ul>
+      <p><b>จอที่ 2</b> เป็นภาพสำหรับคนดู สลับได้ระหว่างมุมมองรวมของห้องกับมุมมองของผู้เล่นแต่ละคน ภาพนี้วาดจากตำแหน่งศีรษะที่แว่นส่งมา ไม่ใช่วิดีโอจากกล้องของแว่น</p>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/admin-panel.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/admin-panel.webp" alt="แผงควบคุมบน PC มีปุ่ม Start round, Restart round, Return to waiting, End round และ Recalibrate all players" width="1440" height="1000"></a>
+      <figcaption>แผงควบคุมบน PC (จอที่ 1)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────── GARDEN ───────── -->
+<section class="wrap" id="garden">
+  <p class="ribbon">สวนกระจก</p>
+  <h2>ผีเสื้อที่ส่งแล้วไปอยู่ไหน</h2>
+  <div class="step">
+    <div class="step-text">
+      <p>ตู้กระจกคือจุดส่ง และเป็นสวนเล็ก ๆ ที่ผีเสื้อซึ่งส่งสำเร็จจะเข้าไปบินอยู่ข้างใน ยิ่งเล่นนาน สวนยิ่งเต็มไปด้วยผีเสื้อที่ทั้งทีมช่วยกันส่ง</p>
+      <ul>
+        <li>ตู้ติดกับกำแพงจริง และปรับขนาดตามกำแพงนั้น</li>
+        <li>ผีเสื้อในตู้อยู่จนกว่าจะรีเซ็ตรอบ</li>
+        <li>ผีเสื้อในสนามบินเข้าตู้เองไม่ได้ ต้องมีคนพาไปส่ง</li>
+        <li>ข้างในมีขอนไม้ ตอไม้ เห็ด หิน ดอกไม้ และพุ่มไม้</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/terrarium.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/terrarium.webp" alt="ภายในตู้กระจก มีตอไม้ เห็ดแดง ดอกไม้หลากสี และพุ่มไม้เขียว" width="1600" height="900"></a>
+      <figcaption>ภายในสวน · คลิปทดสอบ 8 ต.ค.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">ผีเสื้อเกิดจากไหน</h3>
+  <div class="step flip">
+    <div class="step-text">
+      <p>ผีเสื้อเกิดจากกำแพงที่กำหนดไว้ ไม่ได้โผล่ขึ้นมากลางห้อง ก่อนผีเสื้อแต่ละตัวจะปรากฏ จะมีควันสีพุ่งออกมาให้เห็นก่อน และทยอยออกทีละตัวห่างกัน 0.2 วินาที</p>
+      <ul>
+        <li>ในสนามมีผีเสื้อพร้อมกันประมาณ <b>21–26 ตัว</b></li>
+        <li>16 ตัวเป็นเป้าหมายของออเดอร์ 4 ชนิดที่เตรียมไว้ล่วงหน้า</li>
+        <li>อีก 5–10 ตัวเป็นตัวลวง จับได้จริงแต่ส่งไม่ได้</li>
+        <li>พอเคลียร์ออเดอร์ เกมจะเติมตัวใหม่ ไม่ได้ล้างสนามทั้งห้อง</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="media/shots/spawn.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/shots/spawn.webp" alt="ควันสีเขียวและเหลืองพุ่งออกมาตอนผีเสื้อเกิด หน้าตู้กระจก" width="1600" height="900"></a>
+      <figcaption>ควันสีตอนผีเสื้อเกิด · ภาพจาก trailer รุ่นก่อน</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────── DEV ───────── -->
+<section class="wrap" id="dev">
+  <p class="ribbon">เบื้องหลัง</p>
+  <h2>บันทึกการพัฒนา</h2>
+  <p class="intro">Wing Hunt พัฒนาด้วย Unity 6 สำหรับ Meta Quest 3 และ 3S เริ่มเมื่อเดือนสิงหาคม 2026</p>
+
+  <ol class="timeline">
+    <li><time>18–24 ส.ค.</time><div><b>ต้นแบบแรก</b><p>จับผีเสื้อด้วยสวิง เล่นหลายคน และวงจรเกมครบรอบ</p></div></li>
+    <li><time>25–31 ส.ค.</time><div><b>ตู้กระจกและการเกิดจากกำแพง</b><p>ตู้ส่งที่ทุกคนเห็นตรงกัน ควันสีตอนเกิด และผีเสื้อเกิดจากกำแพงพร้อมกันทุกเครื่อง</p></div></li>
+    <li><time>2–7 ก.ย.</time><div><b>จับตามทิศการเหวี่ยง</b><p>ต้องให้ผีเสื้อผ่านปากสวิงจริง และปรับ animation ของสวิง</p></div></li>
+    <li><time>14–28 ก.ย.</time><div><b>สวนในตู้ รุ่น 1 ถึง 3</b><p>จากพื้นหญ้าเปล่า เป็นป่าในกล่องปิด แล้วเป็นสวนเปิดโล่งที่มองเห็นผีเสื้อชัด</p></div></li>
+    <li><time>5–7 ต.ค.</time><div><b>แก้ระบบเจ้าของผีเสื้อ</b><p>ผีเสื้อหนึ่งตัวมีเจ้าของคนเดียว เพิ่มสวิงรุ่นใหม่ที่มีสีตามผู้เล่น</p></div></li>
+    <li><time>8 ต.ค.</time><div><b>PC เป็นกรรมการ</b><p>ย้ายการตัดสินเกมไปที่ PC เพิ่มแผงควบคุม ภาพสำหรับคนดู และการส่ง FPS จากแว่น</p></div></li>
+    <li><time>14–19 ต.ค.</time><div><b>แก้อาการจับไม่ติดเมื่อเล่นนาน</b><p>คำสั่งที่ค้างจะหมดเวลาเองใน 5 วินาที แล้วเช็กสถานะจริงกับ PC ใหม่ และลดข้อมูลที่ส่งซ้ำ</p></div></li>
+  </ol>
+
+  <h3 class="sub">สถานะตอนนี้</h3>
+  <div class="grid two">
+    <article class="card note good">
+      <h3>ตรวจแล้ว</h3>
+      <ul>
+        <li>แว่นวิ่งได้ 72–73 FPS ตอนเล่นปกติ (วัดจากแว่นหนึ่งเครื่อง)</li>
+        <li>เทสต์อัตโนมัติผ่าน 69 จาก 73 ข้อ</li>
+        <li>ระบบเจ้าของผีเสื้อผ่านครบ 15 ข้อ เช่น สองคนจับตัวเดียวกัน และส่งซ้ำไม่ได้คะแนนซ้ำ</li>
+        <li>เล่นจริงหลายคนในห้องเดียวกันได้ (ดูภาพด้านบน)</li>
+      </ul>
+    </article>
+    <article class="card note todo">
+      <h3>ยังต้องทำ</h3>
+      <ul>
+        <li>ทดสอบเล่นยาว 45–60 นาทีหลายแว่น หลังแก้อาการจับไม่ติด</li>
+        <li>แก้เทสต์ที่ไม่ผ่าน 4 ข้อ และคะแนนพิเศษของสมิงเชียงดาว</li>
+        <li>ทดสอบการถอดและใส่แว่นกลางเกมบนเครื่องจริง</li>
+        <li>วัดภาระเครือข่ายเมื่อมี 4–5 แว่นขึ้นไป</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section class="wrap" id="faq">
+  <p class="ribbon">คำถามที่เจอบ่อย</p>
+  <h2>สงสัยตรงไหน</h2>
+
+  <details><summary>จับติดแล้ว แต่ทำไมส่งไม่ได้คะแนน</summary>
+    <p>ตัวที่จับอาจเป็นตัวลวง หรือเป็นชนิดของออเดอร์ถัดไป เกมรับเฉพาะชนิดที่บอร์ดขออยู่ตอนนั้น ให้เทียบชื่อและคำใบ้บนบอร์ดก่อนเดินไปส่ง</p></details>
+  <details><summary>ทำไมในห้องมีหลายชนิด ทั้งที่บอร์ดขอชนิดเดียว</summary>
+    <p>เกมเตรียมผีเสื้อของออเดอร์ 4 ชนิดไว้ล่วงหน้า และเพิ่มตัวลวงอีก 5–10 ตัว เพื่อให้ต้องอ่านบอร์ดและแยกชนิดให้ออก ไม่ใช่จับตัวไหนก็ได้</p></details>
+  <details><summary>ต้องสแกนห้องทุกเครื่องไหม</summary>
+    <p>ไม่ต้อง สแกนที่แว่นหลักเครื่องเดียว เครื่องอื่นใช้จุดอ้างอิงร่วมของ Meta หาตำแหน่งห้องเดิมเอง</p></details>
+  <details><summary>เหวี่ยงแล้วไม่ติดสักที</summary>
+    <p>เช็กสามอย่าง: กดไกนิ้วชี้ขวาค้างอยู่หรือเปล่า เหวี่ยงเร็วพอไหม และผีเสื้อลอดเข้าทางปากสวิงหรือโดนแค่ด้าม ถ้ายังไม่ติด ให้ผู้ดูแลดูเหตุผลของแว่นคุณบนจอ PC</p></details>
+  <details><summary>แว่นหา PC ไม่เจอ</summary>
+    <p>ส่วนใหญ่เกิดจาก Wi-Fi ของ PC ตั้งเป็น Public ทำให้ Firewall บล็อก ให้เปลี่ยนเป็น Private และเช็กว่าแว่นกับ PC อยู่ Wi-Fi วงเดียวกัน</p></details>
+  <details><summary>เล่นคนเดียวได้ไหม</summary>
+    <p>ได้ ระบบเกมเดียวกันใช้ทั้งเล่นคนเดียวและหลายคน แต่เกมออกแบบมาให้สนุกที่สุดเมื่อมีเพื่อนช่วยกันส่งและแข่งคะแนนกัน</p></details>
+  <details><summary>ถุงทองบินสูงมาก จับยังไง</summary>
+    <p>ถ้าในห้องมีดอกไม้ ถุงทองจะถูกล่อให้ลงมาต่ำ ถ้าไม่มีดอกไม้ก็ยังจับได้ ให้รอจังหวะที่มันร่อนลงมาในระยะเอื้อม</p></details>
+</section>
+
+</main>
+
+<footer>
+  <img src="media/species/troides_aeacus.webp" alt="" width="64" height="64">
+  <p><b>Wing Hunt</b> · เกม Mixed Reality เล่นหลายคนบน Meta Quest</p>
+  <p class="fine">ลายปีกผีเสื้อและภาพในหน้านี้มาจากตัวเกมและคลิปทดสอบจริง · หน้านี้ทำโดย Claude เพื่อเทียบกับ <a href="https://dosyuki.github.io/wing-hunt-site/">เวอร์ชันที่ Codex ทำ</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
