@@ -243,17 +243,43 @@
   </div>
 
   <h3 class="sub">ปล่อยไกแล้วเกิดอะไรขึ้น</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>ปล่อยตอนไหน</th><th>ผล</th><th>คะแนน</th></tr></thead>
-      <tbody>
-        <tr><td>กลางห้อง นอกตู้</td><td>ผีเสื้อบินกลับสนาม มือกลับมาถือสวิง</td><td>ไม่ได้ ไม่เสีย</td></tr>
-        <tr><td>ในตู้ และถูกชนิด</td><td>ผีเสื้อเข้าสวน ยอดออเดอร์ +1</td><td class="ok">ได้คะแนน</td></tr>
-        <tr><td>ในตู้ แต่ผิดชนิด</td><td>ผีเสื้อหายไป แล้วเกิดใหม่ในสนามหลัง 1 วินาที</td><td>ไม่ได้ ไม่เสีย</td></tr>
-        <tr><td>ออเดอร์เปลี่ยนไปแล้วระหว่างเดิน</td><td>ตัวที่ถืออยู่ไม่ถูกนับเข้าออเดอร์ใหม่</td><td>ไม่ได้</td></tr>
-        <tr><td>ถือเกิน 30 วินาที</td><td>ผีเสื้อหลุดมือเอง</td><td>ไม่ได้</td></tr>
-      </tbody>
-    </table>
+  <p class="intro">ผลขึ้นอยู่กับสองอย่าง: ตอนปล่อยไกมืออยู่ตรงไหน และผีเสื้อในมือเป็นชนิดที่บอร์ดขออยู่หรือเปล่า</p>
+  <div class="outcomes">
+    <article class="out win">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <p class="when">ปล่อยในตู้ และถูกชนิด</p>
+      <h4>ได้คะแนน</h4>
+      <p>ผีเสื้อเข้าไปบินในสวน และยอดออเดอร์เพิ่ม 1 ตัว นี่คือทางเดียวที่ได้คะแนน</p>
+      <img src="media/species/hebomoia_glaucippe.webp" alt="" width="220" height="166" loading="lazy">
+    </article>
+    <article class="out even">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      <p class="when">ปล่อยกลางห้อง นอกตู้</p>
+      <h4>ไม่มีอะไรเสีย</h4>
+      <p>ผีเสื้อบินกลับสนาม มือกลับมาถือสวิง</p>
+      <span class="pts">ไม่ได้ ไม่เสีย</span>
+    </article>
+    <article class="out even">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <p class="when">ปล่อยในตู้ แต่ผิดชนิด</p>
+      <h4>หายไป แล้วเกิดใหม่</h4>
+      <p>ตัวนั้นกลับมาเกิดในสนามหลัง 1 วินาที</p>
+      <span class="pts">ไม่ได้ ไม่เสีย</span>
+    </article>
+    <article class="out miss">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>
+      <p class="when">ออเดอร์เปลี่ยนไปแล้วระหว่างเดิน</p>
+      <h4>ไม่ถูกนับ</h4>
+      <p>ตัวที่ถืออยู่ไม่ถูกนับเข้าออเดอร์ใหม่</p>
+      <span class="pts">ไม่ได้คะแนน</span>
+    </article>
+    <article class="out miss">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <p class="when">ถือเกิน 30 วินาที</p>
+      <h4>หลุดมือเอง</h4>
+      <p>ถือได้นานสุด 30 วินาที ครบแล้วผีเสื้อหลุดมือเอง</p>
+      <span class="pts">ไม่ได้คะแนน</span>
+    </article>
   </div>
 
   <h3 class="sub">ปุ่มที่ใช้</h3>
