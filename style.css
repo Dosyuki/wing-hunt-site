@@ -149,7 +149,6 @@ h4 { font-size: 1.15rem; }
 .clock { border-color: var(--sun); }
 .role { border-top: 8px solid var(--sky); }
 .note.good { border-left: 8px solid var(--leaf); }
-.note.todo { border-left: 8px solid var(--orange); }
 .check { list-style: none; padding-left: 0; }
 .check li { padding-left: 1.7em; position: relative; }
 .check li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: #2e8b00; }
