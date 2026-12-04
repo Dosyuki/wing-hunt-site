@@ -32,28 +32,51 @@
 
 <main id="main">
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="leaf" d="M0 0C12-16 38-18 56 0C38 18 12 16 0 0ZM0 0H42"/>
+  <g id="sprig" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 256C96 190 108 120 92 22"/>
+    <use href="#leaf" transform="translate(99 222) rotate(-32) scale(1.15)"/>
+    <use href="#leaf" transform="translate(100 190) rotate(-150) scale(1.1)"/>
+    <use href="#leaf" transform="translate(101 152) rotate(-34)"/>
+    <use href="#leaf" transform="translate(101 120) rotate(-148) scale(.95)"/>
+    <use href="#leaf" transform="translate(99 88) rotate(-38) scale(.85)"/>
+    <use href="#leaf" transform="translate(96 58) rotate(-146) scale(.75)"/>
+    <use href="#leaf" transform="translate(92 24) rotate(-96) scale(.7)"/>
+  </g>
+</defs></svg>
+
 <!-- ───────── HERO ───────── -->
 <section class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-card">
-      <img class="logo" src="media/shots/logo-card.webp" alt="Wing Hunt" width="720" height="335">
+  <div class="hero-panel">
+    <svg class="sprig s1" viewBox="0 0 200 260" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="sprig s2" viewBox="0 0 200 260" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="trail" viewBox="0 0 520 190" aria-hidden="true"><path d="M6 150C70 60 150 190 230 120S330 10 400 70s90 60 114-40"/></svg>
+
+    <div class="hero-text">
       <p class="eyebrow">เกม Mixed Reality เล่นหลายคน · Meta Quest 3 / 3S</p>
-      <h1>จับผีเสื้อในห้องจริง<br>ส่งเข้าสวนหลังกระจก</h1>
+      <h1 lang="en">Wing <em>Hunt</em></h1>
+      <p class="tagline">จับผีเสื้อในห้องจริง ส่งเข้าสวนหลังกระจก</p>
       <p class="lead">ผีเสื้อหลายสิบตัวบินอยู่ในห้องของคุณ บอร์ดบนกำแพงบอกว่าต้องการชนิดไหน คุณมีสวิงหนึ่งด้าม เพื่อนอีกหลายคน และเวลาออเดอร์ละหนึ่งนาที</p>
       <div class="cta">
         <a class="btn primary" href="#how">ดูวิธีเล่น</a>
-        <a class="btn" href="#species">รู้จักผีเสื้อทั้ง 8</a>
+        <a class="under" href="#species">รู้จักผีเสื้อทั้ง 8</a>
       </div>
     </div>
 
-    <figure class="hero-shot">
-      <a href="media/shots/hero.webp" target="_blank" rel="noopener">
+    <figure class="plate">
+      <div class="arch">
         <img src="media/shots/hero.webp" alt="ผีเสื้อหลายสิบตัวบินอยู่เหนือสวนในตู้กระจก มองผ่านแว่น Quest" width="1600" height="900">
-      </a>
-      <img class="fly f1" src="media/species/danaus_plexippus.webp" alt="" width="180" height="180">
-      <img class="fly f2" src="media/species/ornithoptera_paradisea.webp" alt="" width="150" height="150">
-      <img class="fly f3" src="media/species/morpho_amathonte.webp" alt="" width="130" height="130">
-      <figcaption>ภาพจากแว่นจริง · ผีเสื้อที่ส่งสำเร็จบินอยู่ในสวนกระจก</figcaption>
+        <figcaption><i lang="la">Morpho amathonte</i><span>บลูมอร์โฟ · ปานกลาง</span></figcaption>
+      </div>
+      <div class="bigfly" aria-hidden="true">
+        <div class="wings" style="--img:url(media/species/morpho_amathonte.webp)"><i></i><i></i></div>
+      </div>
+      <img class="fly f1" src="media/species/danaus_plexippus.webp" alt="" width="180" height="130">
+      <img class="fly f2" src="media/species/ornithoptera_paradisea.webp" alt="" width="150" height="120">
+      <button class="pause" type="button" aria-pressed="false" aria-label="หยุดการเคลื่อนไหวของผีเสื้อ">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="i-play" d="m7 4 13 8-13 8z"/></svg>
+      </button>
     </figure>
   </div>
 
@@ -64,6 +87,15 @@
     <li><b>30 วิ</b><span>ถือผีเสื้อได้นานสุด</span></li>
     <li><b>8 นาที</b><span>ต่อหนึ่งรอบ (ปรับได้)</span></li>
   </ul>
+
+  <nav class="shelf" aria-label="เลือกอ่านตามหัวข้อ">
+    <a href="#how"><b>01</b><span><strong>วิธีเล่น</strong>จากอ่านบอร์ดถึงส่งเข้าตู้</span></a>
+    <a href="#species"><b>02</b><span><strong>ผีเสื้อ 8 ชนิด</strong>ดูลายปีกและจังหวะจับ</span></a>
+    <a href="#score"><b>03</b><span><strong>คะแนน</strong>ส่งก่อนได้มากกว่า</span></a>
+    <a href="#multi"><b>04</b><span><strong>เล่นหลายคน</strong>หลายแว่นในห้องเดียว</span></a>
+    <a href="#garden"><b>05</b><span><strong>สวนกระจก</strong>ที่อยู่ของผีเสื้อที่ส่งแล้ว</span></a>
+    <a href="#dev"><b>06</b><span><strong>เบื้องหลัง</strong>เกมนี้โตมายังไง</span></a>
+  </nav>
 </section>
 
 <!-- ───────── WHAT ───────── -->

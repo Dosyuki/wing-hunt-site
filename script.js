@@ -70,3 +70,24 @@ buttons.forEach(b => b.addEventListener("click", () => {
   const f = b.dataset.f;
   list.querySelectorAll(".sp").forEach(c => { c.hidden = f !== "all" && c.dataset.lv !== f; });
 }));
+
+// hero: the featured butterfly cycles through the species; the button pauses flapping and cycling
+const plate = document.querySelector(".plate"), wings = plate.querySelector(".wings"), cap = plate.querySelector("figcaption");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let feat = SPECIES.findIndex(s => s.img === "morpho_amathonte"); // same one as the markup
+setInterval(() => {
+  if (plate.classList.contains("paused") || still.matches || document.hidden) return;
+  const s = SPECIES[feat = (feat + 1) % SPECIES.length], img = new Image();
+  img.onload = () => {
+    wings.classList.add("swap");
+    setTimeout(() => {
+      wings.style.setProperty("--img", `url(${img.src})`);
+      cap.innerHTML = `<i lang="la">${s.sci}</i><span>${s.th} · ${LEVELS[s.lv]}</span>`;
+      wings.classList.remove("swap");
+    }, 350);
+  };
+  img.src = `media/species/${s.img}.webp`;
+}, 4500);
+plate.querySelector(".pause").addEventListener("click", e => {
+  e.currentTarget.setAttribute("aria-pressed", plate.classList.toggle("paused"));
+});

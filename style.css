@@ -60,57 +60,100 @@ li { margin-bottom: .35em; }
 .nav nav a:hover { background: var(--sun); }
 
 /* ── hero ── */
-.hero {
+.hero { padding: clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) 0; }
+.hero-panel {
+  position: relative; overflow: hidden; max-width: 1360px; margin: 0 auto;
+  border: 4px solid var(--sun); border-radius: clamp(24px, 3vw, 40px); box-shadow: 0 8px 0 var(--sun-deep);
   background-color: var(--sky);
   background-image:
     linear-gradient(45deg, rgba(255,255,255,.13) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.13) 75%),
     linear-gradient(45deg, rgba(255,255,255,.13) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.13) 75%);
   background-size: 96px 96px;
   background-position: 0 0, 48px 48px;
-  padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 56px); align-items: center;
+  padding: clamp(28px, 5vw, 68px) clamp(20px, 5vw, 72px) clamp(64px, 7vw, 100px);
 }
-.hero-inner {
-  max-width: 1200px; margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+.hero-text { position: relative; z-index: 1; }
+.eyebrow { font-weight: 700; color: #063f52; font-size: .95rem; margin-bottom: 1em; }
+/* title follows the game logo: green WING over yellow HUNT, white outline, orange drop */
+.hero h1 {
+  font: 700 clamp(3.4rem, 8.4vw, 6.6rem)/.98 var(--display); text-transform: uppercase; letter-spacing: .01em;
+  color: var(--leaf); -webkit-text-stroke: .17em #fff; paint-order: stroke fill;
+  filter: drop-shadow(0 .07em 0 var(--sun-deep));
+  margin: 0 0 .32em; transform: rotate(-3deg); transform-origin: left center;
 }
-.hero-card {
-  background: var(--paper); border: 4px solid var(--sun); border-radius: 30px;
-  padding: clamp(20px, 3vw, 36px); box-shadow: 0 8px 0 var(--sun-deep);
-}
-.hero-card .logo { width: min(340px, 80%); border-radius: 18px; margin-bottom: 14px; }
-.eyebrow { font-weight: 600; color: var(--sky-deep); font-size: .95rem; margin-bottom: .4em; }
-h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
-.lead { font-size: 1.08rem; color: var(--muted); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero h1 em { display: block; font-style: normal; color: var(--sun); margin-left: .9em; }
+.tagline { font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.4; margin-bottom: .5em; }
+.lead { font-size: 1.08rem; color: #0d3442; max-width: 30em; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 8px; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 700; color: var(--ink);
   padding: 11px 22px; border-radius: 999px; border: 3px solid var(--ink); background: #fff;
   transition: transform .12s;
 }
-.btn.primary { background: var(--sun); }
+.btn.primary { background: var(--sun); box-shadow: 0 4px 0 var(--ink); }
 .btn:hover { transform: translateY(-2px); }
+.under { font-weight: 700; color: var(--ink); }
 
-.hero-shot { position: relative; margin: 0; }
-.hero-shot > a img {
-  border-radius: 26px; border: 5px solid #fff; box-shadow: 0 14px 34px rgba(8, 70, 92, .35);
-  aspect-ratio: 16 / 10; object-fit: cover; width: 100%;
+/* arch window onto the glass garden, with the featured butterfly breaking out of it */
+.plate { position: relative; margin: 0; justify-self: center; width: min(100%, 430px); }
+.arch {
+  position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #1f3a4a;
+  border: 6px solid #fff; border-radius: 999px 999px 30px 30px; box-shadow: 0 16px 36px rgba(8, 70, 92, .4);
 }
-.hero-shot figcaption { color: #063f52; font-weight: 600; font-size: .9rem; margin-top: 10px; text-align: center; }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 24% 50%; }
+.arch::after { /* glass sheen */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, rgba(255,255,255,.2) 43%, transparent 50%, transparent 57%, rgba(255,255,255,.1) 60%, transparent 64%);
+}
+.arch figcaption {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 54px 22px 14px;
+  color: #fff; background: linear-gradient(transparent, rgba(6, 30, 40, .88)); line-height: 1.45;
+}
+.arch figcaption i { display: block; font-weight: 600; font-size: 1.2rem; }
+.arch figcaption span { font-size: .9rem; }
+.bigfly {
+  position: absolute; z-index: 2; width: 104%; left: -36%; top: 5%; pointer-events: none;
+  filter: drop-shadow(0 18px 14px rgba(0, 0, 0, .35)); transform: rotate(-13deg); animation: drift 5s ease-in-out infinite;
+}
+.wings { display: flex; aspect-ratio: 7 / 6; perspective: 900px; transition: opacity .35s; }
+.wings.swap { opacity: 0; }
+.wings i { flex: 1; background: var(--img) no-repeat left center / 200% auto; transform-origin: right center; animation: flap-l 1.5s ease-in-out infinite; }
+.wings i + i { background-position: right center; transform-origin: left center; animation-name: flap-r; }
+@keyframes flap-l { 50% { transform: rotateY(58deg); } }
+@keyframes flap-r { 50% { transform: rotateY(-58deg); } }
+@keyframes drift { 50% { transform: translateY(-14px) rotate(-13deg); } }
+
 .fly { position: absolute; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.28)); pointer-events: none; animation: bob 5s ease-in-out infinite; }
-.f1 { width: 21%; top: -9%; right: -3%; --r: 14deg; }
-.f2 { width: 18%; bottom: 10%; left: -7%; --r: -16deg; animation-delay: -1.6s; }
-.f3 { width: 15%; top: 6%; left: 5%; --r: -8deg; animation-delay: -3.1s; }
+.f1 { width: 26%; top: -3%; right: -17%; --r: 16deg; }
+.f2 { width: 21%; bottom: 3%; left: -20%; --r: -18deg; animation-delay: -1.6s; }
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(var(--r)) scaleX(1); }
   25% { transform: translateY(-9px) rotate(var(--r)) scaleX(.86); }
   50% { transform: translateY(-16px) rotate(var(--r)) scaleX(1); }
   75% { transform: translateY(-7px) rotate(var(--r)) scaleX(.86); }
 }
+.pause {
+  position: absolute; z-index: 3; right: 2%; bottom: -5%; width: 40px; height: 40px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink);
+}
+.pause svg { fill: currentColor; }
+.pause .i-play, .paused .pause .i-pause { display: none; }
+.paused .pause .i-play { display: block; }
+.paused .bigfly, .paused .wings i, .paused .fly { animation-play-state: paused; }
+
+/* line-art leaves and a dotted flight path */
+.sprig { position: absolute; width: clamp(110px, 14vw, 190px); color: rgba(255, 255, 255, .6); pointer-events: none; }
+.s1 { left: -1.5%; bottom: -7%; transform: rotate(20deg); }
+.s2 { right: -1.5%; bottom: -9%; transform: scaleX(-1) rotate(16deg); }
+.trail {
+  position: absolute; left: 27%; bottom: 5%; width: 30%; pointer-events: none;
+  fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1 13;
+}
 
 .facts {
-  list-style: none; max-width: 1200px; margin: clamp(28px, 4vw, 48px) auto 0; padding: 0;
+  position: relative; z-index: 2; list-style: none; max-width: 1100px; margin: -40px auto 0; padding: 0 clamp(12px, 3vw, 32px);
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
-  transform: translateY(50%);
 }
 .facts li {
   background: var(--paper); border: 3px solid var(--sun); border-radius: 18px; margin: 0;
@@ -119,10 +162,27 @@ h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
 .facts b { display: block; font: 700 1.7rem/1.2 var(--display); }
 .facts span { font-size: .88rem; color: var(--muted); line-height: 1.4; display: block; }
 
+/* numbered shortcuts to each chapter */
+.shelf {
+  max-width: 1100px; margin: clamp(26px, 4vw, 44px) auto 0; padding: 0 clamp(12px, 3vw, 32px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px;
+}
+.shelf a {
+  display: flex; align-items: center; gap: 14px; padding: 14px 4px; text-decoration: none; color: var(--ink);
+  border-bottom: 2px dashed #ecd9a8; transition: transform .12s;
+}
+.shelf a:hover { transform: translateX(4px); }
+.shelf b {
+  flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
+  font: 700 1.05rem var(--display); background: #fff; border: 3px solid var(--sun);
+}
+.shelf a:hover b { background: var(--sun); }
+.shelf span { font-size: .88rem; color: var(--muted); line-height: 1.45; }
+.shelf strong { display: block; font-size: 1.05rem; color: var(--ink); }
+
 /* ── sections ── */
 .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 40px) 0; }
 .wrap.wide { max-width: 1200px; }
-#what { padding-top: clamp(100px, 12vw, 140px); }
 .ribbon {
   display: inline-block; background: var(--sun); color: var(--ink); font-weight: 700; font-size: .92rem;
   padding: 3px 18px; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 3px 0 var(--sun-deep);
@@ -257,10 +317,14 @@ footer .fine, footer a { color: #063f52; }
 
 /* ── responsive ── */
 @media (max-width: 900px) {
-  .hero-inner, .step { grid-template-columns: 1fr; }
+  .hero-panel, .step { grid-template-columns: 1fr; }
+  .plate { width: min(72%, 380px); margin-top: 12px; }
+  .bigfly { width: 90%; left: -30%; top: 2%; }
+  .arch figcaption i { font-size: 1.05rem; }
+  .trail { display: none; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step.flip .step-text { order: 0; }
-  .facts { grid-template-columns: repeat(3, 1fr); transform: none; padding-bottom: 28px; }
-  #what { padding-top: clamp(56px, 8vw, 96px); }
+  .facts { grid-template-columns: repeat(3, 1fr); }
   .grid.three, .grid.four, .flow, .flow.three-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { row-gap: 26px; }
 }
@@ -270,11 +334,12 @@ footer .fine, footer a { color: #063f52; }
   .grid.two, .grid.three, .flow, .flow.three-up { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
-  .f2 { left: -2%; }
+  .shelf { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fly { animation: none; transform: rotate(var(--r)); }
+  .bigfly, .wings i { animation: none; }
   .sp:hover .sp-art img, .btn:hover { transform: none; }
 }
 
