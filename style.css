@@ -282,3 +282,6 @@ footer .fine, footer a { color: #063f52; }
 /* score table has only 4 short columns: let it fit small screens */
 table.score { min-width: 0; }
 @media (max-width: 600px) { table.score th, table.score td { padding: 12px 8px; } }
+
+/* decorative butterflies stick out past the hero shot: don't let them widen the page */
+body { overflow-x: clip; }
