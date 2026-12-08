@@ -26,6 +26,7 @@
     <a href="#multi">เล่นหลายคน</a>
     <a href="#garden">สวนกระจก</a>
     <a href="#dev">เบื้องหลัง</a>
+    <a href="#tech">ระบบเกม</a>
     <a href="#faq">คำถาม</a>
   </nav>
 </header>
@@ -95,6 +96,8 @@
     <a href="#multi"><b>04</b><span><strong>เล่นหลายคน</strong>หลายแว่นในห้องเดียว</span></a>
     <a href="#garden"><b>05</b><span><strong>สวนกระจก</strong>ที่อยู่ของผีเสื้อที่ส่งแล้ว</span></a>
     <a href="#dev"><b>06</b><span><strong>เบื้องหลัง</strong>เกมนี้โตมายังไง</span></a>
+    <a href="#tech"><b>07</b><span><strong>ระบบเกม</strong>โค้ดกี่บรรทัด ทำงานยังไง</span></a>
+    <a href="#faq"><b>08</b><span><strong>คำถาม</strong>เรื่องที่เจอบ่อย</span></a>
   </nav>
 </section>
 
@@ -481,6 +484,104 @@
       <li>เล่นจริงหลายคนในห้องเดียวกันได้ (ดูภาพด้านบน)</li>
     </ul>
   </article>
+</section>
+
+<!-- ───────── TECH ───────── -->
+<section class="wrap" id="tech">
+  <p class="ribbon">ข้างในตัวเกม</p>
+  <h2>โค้ดและระบบหลัก</h2>
+  <p class="intro">นับเฉพาะโค้ดที่เขียนเองสำหรับเกมนี้ ไม่นับ package ของ Unity กับ Meta และ asset ที่ซื้อมา นับจาก commit <code>5ba0e75</code> (19 ต.ค. 2026)</p>
+
+  <div class="stats">
+    <div class="stat hero-stat"><b>25,429</b><span>บรรทัดโค้ด C#</span><small>ไม่นับบรรทัดว่าง 23,201 บรรทัด</small></div>
+    <div class="stat"><b>128</b><span>ไฟล์ C#</span></div>
+    <div class="stat"><b>140</b><span>class</span><small>รวม enum, interface, struct เป็น 163</small></div>
+    <div class="stat"><b>73</b><span>เทสต์อัตโนมัติ</span><small>ผ่าน 69 ข้อ</small></div>
+  </div>
+
+  <h3 class="sub">โค้ดอยู่ส่วนไหนบ้าง (บรรทัด C#)</h3>
+  <ol class="bars">
+    <li title="Gameplay: 10,328 บรรทัด · 42 ไฟล์"><span class="bar-name"><b>เกมเพลย์</b>ผีเสื้อ สวิง ตู้ บอร์ด ออเดอร์</span><span class="bar-track"><i style="--w:100%"></i></span><span class="bar-num"><b>10,328</b>42 ไฟล์</span></li>
+    <li title="Networking: 5,467 บรรทัด · 28 ไฟล์"><span class="bar-name"><b>เครือข่าย</b>LAN, PC เป็นกรรมการ, แชร์ห้อง</span><span class="bar-track"><i style="--w:52.9%"></i></span><span class="bar-num"><b>5,467</b>28 ไฟล์</span></li>
+    <li title="Editor tools: 4,096 บรรทัด · 15 ไฟล์"><span class="bar-name"><b>เครื่องมือใน Editor</b>สร้าง prefab จัดห้อง build ลงแว่น</span><span class="bar-track"><i style="--w:39.7%"></i></span><span class="bar-num"><b>4,096</b>15 ไฟล์</span></li>
+    <li title="MR: 3,237 บรรทัด · 10 ไฟล์"><span class="bar-name"><b>ห้อง MR</b>โหลดห้อง จุดเกิด โหมดจัดห้อง</span><span class="bar-track"><i style="--w:31.3%"></i></span><span class="bar-num"><b>3,237</b>10 ไฟล์</span></li>
+    <li title="Tests: 1,222 บรรทัด · 13 ไฟล์"><span class="bar-name"><b>เทสต์</b>ตรวจกติกาและระบบเจ้าของ</span><span class="bar-track"><i style="--w:11.8%"></i></span><span class="bar-num"><b>1,222</b>13 ไฟล์</span></li>
+    <li title="Core: 666 บรรทัด · 14 ไฟล์"><span class="bar-name"><b>แกนกลาง</b>ช่วงเวลาเกม คะแนน ภาษา</span><span class="bar-track"><i style="--w:6.4%"></i></span><span class="bar-num"><b>666</b>14 ไฟล์</span></li>
+    <li title="RoomMapping: 413 บรรทัด · 6 ไฟล์"><span class="bar-name"><b>แผนที่ห้อง</b>สุ่มจุดเกิดในห้อง</span><span class="bar-track"><i style="--w:4%"></i></span><span class="bar-num"><b>413</b>6 ไฟล์</span></li>
+  </ol>
+  <p class="fine">นอกจาก C# ยังมี Python 2 ไฟล์ 670 บรรทัด (สร้างโมเดลตู้และย้ายไฟล์ art) และ shader 2 ไฟล์ 148 บรรทัด</p>
+
+  <h3 class="sub">สร้างด้วยอะไร</h3>
+  <ul class="stack">
+    <li><b>Unity</b> 6000.3.8f1</li>
+    <li><b>C#</b></li>
+    <li><b>Meta XR SDK</b> 205.0.0</li>
+    <li><b>MR Utility Kit</b> 205.0.0</li>
+    <li><b>Netcode for GameObjects</b> 2.5.1</li>
+    <li><b>URP</b> 17.3.0</li>
+    <li><b>Input System</b> 1.18.0</li>
+    <li><b>Unity Test Framework</b> 1.6.0</li>
+    <li><b>Android</b> IL2CPP</li>
+    <li><b>Meta Quest</b> 3 / 3S</li>
+  </ul>
+
+  <h3 class="sub">จับหนึ่งตัว ข้อมูลวิ่งยังไง</h3>
+  <ol class="flow">
+    <li><b>แว่นตรวจการเหวี่ยง</b><span>กดไกค้าง สวิงเร็วอย่างน้อย 2 ม./วินาที และผีเสื้อต้องผ่านปากสวิง</span></li>
+    <li><b>ส่งคำขอไป PC</b><span>แนบเลขคำขอ รหัสผีเสื้อ รหัสออเดอร์ และตำแหน่งสวิงในพิกัดร่วมของห้อง</span></li>
+    <li><b>PC ตรวจ</b><span>ระยะไม่เกิน 0.8 ม. ผีเสื้อยังไม่มีเจ้าของ และผู้เล่นยังไม่ได้ถือตัวอื่น</span></li>
+    <li><b>PC ตอบกลับ</b><span>แว่นรับเฉพาะคำตอบที่เลขคำขอตรงกัน แล้วผีเสื้อจึงมาอยู่ในมือ</span></li>
+    <li><b>ทุกแว่นเห็นตรงกัน</b><span>PC ส่งสถานะผีเสื้อ 12 ครั้งต่อวินาที ส่วนตำแหน่งหัวและมือส่ง 20 ครั้งต่อวินาที</span></li>
+  </ol>
+
+  <h3 class="sub">ระบบหลัก</h3>
+  <div class="grid three systems">
+    <article class="card sys">
+      <h4>PC เป็นกรรมการ</h4>
+      <p>PC เก็บเวลา ช่วงของเกม ออเดอร์ คะแนน และรายการว่าใครถือผีเสื้อตัวไหน แว่นทำได้แค่ส่งคำขอแล้วรอคำตอบ จึงไม่มีแว่นไหนบวกคะแนนเองได้</p>
+      <p class="files"><code>ButterflyGameSession</code> <code>ButterflyOrderManager</code> <code>ButterflyOwnershipLedger</code></p>
+    </article>
+    <article class="card sys">
+      <h4>เครือข่าย LAN</h4>
+      <p>ใช้ Netcode for GameObjects แต่ส่งข้อความที่เขียนเองทั้งหมด หา PC ด้วย UDP broadcast พอร์ต 47777 เกมคุยกันที่พอร์ต 7777 ข้อมูลที่ส่งซ้ำได้ เช่น ตำแหน่ง ส่งแบบไม่รอยืนยัน ส่วนการจับ ปล่อย และส่ง ส่งแบบรับประกันว่าถึง</p>
+      <p class="files"><code>LanSessionManager</code> <code>LanRoomDiscovery</code> <code>LanButterflySynchronizer</code></p>
+    </article>
+    <article class="card sys">
+      <h4>ห้องเดียวกันหลายแว่น</h4>
+      <p>แว่นหลักสแกนห้องด้วย MR Utility Kit แล้วแชร์ผ่าน Shared Spatial Anchors ทุกตำแหน่งที่ข้ามเครื่องถูกแปลงเป็นพิกัดร่วมที่ยึดจากพื้นห้อง ถ้าคลาดเกิน 2.5 ซม. หรือ 1.5 องศา ระบบจะปรับใหม่</p>
+      <p class="files"><code>LanRoomSpaceSharing</code> <code>SharedRoomAlignment</code> <code>RoomSceneLoader</code></p>
+    </article>
+    <article class="card sys">
+      <h4>สวิงและการจับ</h4>
+      <p>ไกมีสองระดับ กดเกิน 0.35 ถึงนับว่ากด และต้องปล่อยต่ำกว่า 0.18 ถึงนับว่าปล่อย กันไกสั่น การสัมผัสมีเวลาผ่อนผัน 0.25 วินาที ผีเสื้อหนึ่งตัวมีเจ้าของได้คนเดียว และคนหนึ่งถือได้ตัวเดียว</p>
+      <p class="files"><code>PlayerHandNet</code> <code>ButterflyOwnershipLedger</code></p>
+    </article>
+    <article class="card sys">
+      <h4>ผีเสื้อและการบิน</h4>
+      <p>เกิดบนผนังที่ตั้งไว้ในห้อง ตัวที่ต้องจับ 16 ตัว บวกตัวลวง 5–10 ตัว ทยอยเกิดห่างกัน 0.2 วินาที แต่ละชนิดมีนิสัยบินของตัวเอง เช่น เกาะพักบ่อย หนีเมื่อคนขยับเร็ว หรือบินสูงแต่ลงมาหาดอกไม้</p>
+      <p class="files"><code>SpawnableAreaButterflySpawner</code> <code>MockButterfly</code> <code>ButterflyFlowerLureController</code></p>
+    </article>
+    <article class="card sys">
+      <h4>ออเดอร์ เวลา และคะแนน</h4>
+      <p>หนึ่งรอบแบ่งเป็น 4 ช่วง สัดส่วนเวลา 15 / 40 / 30 / 15 ออเดอร์ละ 1 นาที ส่งครบ 3 ตัวก็เคลียร์ คะแนนคิดจากความยากของชนิดและลำดับที่ส่ง</p>
+      <p class="files"><code>TimedGamePhaseMachine</code> <code>ButterflyOrderManager</code> <code>ScoreLedger</code></p>
+    </article>
+    <article class="card sys">
+      <h4>กันมือค้าง</h4>
+      <p>คำขอที่ไม่ได้คำตอบใน 5 วินาทีจะถูกยกเลิก แล้วแว่นถาม PC ว่าตอนนี้ถืออะไรอยู่จริง คำขอที่ส่งซ้ำจะได้คำตอบเดิมกลับไป จึงไม่ได้คะแนนซ้ำ</p>
+      <p class="files"><code>LanButterflySynchronizer.Authority</code></p>
+    </article>
+    <article class="card sys">
+      <h4>หน้าจอ PC</h4>
+      <p>แสดงการ์ดผู้เล่นและ FPS ของแต่ละแว่นที่ส่งมาทุก 1 วินาที มีปุ่มเริ่มรอบและปรับห้องใหม่ และเปิดภาพสำหรับคนดูบนจอที่สองได้</p>
+      <p class="files"><code>PcObserverConsole</code> <code>PcRoomBridge</code></p>
+    </article>
+    <article class="card sys">
+      <h4>เครื่องมือใน Editor</h4>
+      <p>สร้าง prefab ของบอร์ด ตู้ และสวน จัดห้องตัวอย่างเพื่อทดสอบใน Editor โดยไม่ต้องใส่แว่น และ build APK ลงแว่น</p>
+      <p class="files"><code>EditablePrefabGenerator</code> <code>RoomScanEditorAuthoring</code> <code>QuestBuildAutomation</code></p>
+    </article>
+  </div>
 </section>
 
 <!-- ───────── FAQ ───────── -->
