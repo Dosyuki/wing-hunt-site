@@ -82,7 +82,7 @@ setInterval(() => {
     wings.classList.add("swap");
     setTimeout(() => {
       wings.style.setProperty("--img", `url(${img.src})`);
-      cap.innerHTML = `<i lang="la">${s.sci}</i><span>${s.th} · ${LEVELS[s.lv]}</span>`;
+      cap.innerHTML = `<i lang="la">${s.sci}</i> <span>${s.th} · ${LEVELS[s.lv]}</span>`;
       wings.classList.remove("swap");
     }, 350);
   };
